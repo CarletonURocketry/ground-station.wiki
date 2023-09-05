@@ -1,9 +1,9 @@
 # Required Software
 
-- Python
+- [Python 3.11+](https://www.python.org/downloads/)
 - A code editor
 
-# Setting Up the Development Environment
+# Development Environment Setup
 
 - Clone the project repository onto your computer using `git clone https://github.com/CarletonURocketry/ground-station.git`
 - Navigate to the directory using `cd ground-station`
