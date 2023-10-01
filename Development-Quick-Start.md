@@ -2,6 +2,7 @@
 
 - [Python 3.11+](https://www.python.org/downloads/)
 - A code editor
+- [CP210x USB to UART Driver](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers?tab=downloads)
 
 # Development Environment Setup
 
