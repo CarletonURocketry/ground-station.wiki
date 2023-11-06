@@ -48,19 +48,19 @@ other options, follow the steps in the Linux subsection. Follow the steps on the
 ### Text Editors
 
 
-### [VSCode][vscode]
+#### [VSCode][vscode]
 
 [VSCode][vscode] is a great option for a flexible, easy to use text editor. There are a bunch of plugins you can 
 download to make it easier to use. Play around with it a bit and see if you like it. 
 
 
-### [Sublime Text][sublimetext]
+#### [Sublime Text][sublimetext]
 
 [Sublime Text][sublimetext] is a text editor for Windows. It has a perpetual free period, so you don't have to pay for
 it if you are already a long time WinRAR user.
 
 
-### [Pycharm][pycharm]
+#### [Pycharm][pycharm]
 
 [Pycharm][pycharm] is an IDE for Python from JetBrains, it has lots of quality-of-life features, including Git
 version management. This is probably the easiest way to get it set up, but if you want to challenge yourself, 
