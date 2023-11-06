@@ -20,30 +20,8 @@ to get started...
 
 ### [Git Bash][gitbash]
 
-[Git Bash][gitbash] is a quick and easy way to get Git running on Windows. It is limited in other functions but is 
-perfectly usable for Git. 
-
-
-### [Pycharm][pycharm]
-
-[Pycharm][pycharm] is an IDE for Python from JetBrains, it has lots of quality-of-life features, including Git
-version management. This is probably the easiest way to get it set up, but if you want to challenge yourself, 
-try some of the other suggestions. 
-
-You can get Pycharm Professional and all the other Jetbrains software for free as a student. Go [here][jetbrainsstudent]
-to learn more. 
-
-
-### [Sublime Text][sublimetext]
-
-[Sublime Text][sublimetext] is a text editor for Windows. It has a perpetual free period, so you don't have to pay for
-it if you are already a long time WinRAR user. 
-
-
-### [VSCode][vscode]
-
-[VSCode][vscode] is a great option for a flexible, easy to use text editor. There are a bunch of plugins you can 
-download to make it easier to use. Play around with it a bit and see if you like it. 
+[Git Bash][gitbash] is a quick and easy way to get Git running on Windows. It is a good option if you are planning
+on developing on Windows
 
 
 ### [VirtualBox][virtualbox] + [Ubuntu][ubuntu]
@@ -57,14 +35,39 @@ If you are going this route, feel free to follow the Linux section of the guide.
 
 ### [Windows Subsystem for Linux (Not Reccomended)][wsl]
 
-[Windows Subsystem for Linux][wsl] is cool in theory. It seems like it could be the perfect solution to Windows, but
-it was causing a number of problems trying to get the UI running. Use at your own risk.
+[Windows Subsystem for Linux][wsl] was what I assumed would be the easiest way to get everything set up, but
+it was causing a number of problems for people trying to get the UI running. Use at your own risk.
 
 
 ### [Python][python]
 
 If you are using Git Bash or Pycharm, you're going to have to set up Python for Windows. If you are using any of the
 other options, follow the steps in the Linux subsection. Follow the steps on the website to install Python and Pip.
+
+
+### Text Editors
+
+
+### [VSCode][vscode]
+
+[VSCode][vscode] is a great option for a flexible, easy to use text editor. There are a bunch of plugins you can 
+download to make it easier to use. Play around with it a bit and see if you like it. 
+
+
+### [Sublime Text][sublimetext]
+
+[Sublime Text][sublimetext] is a text editor for Windows. It has a perpetual free period, so you don't have to pay for
+it if you are already a long time WinRAR user.
+
+
+### [Pycharm][pycharm]
+
+[Pycharm][pycharm] is an IDE for Python from JetBrains, it has lots of quality-of-life features, including Git
+version management. This is probably the easiest way to get it set up, but if you want to challenge yourself, 
+try some of the other suggestions. 
+
+You can get Pycharm Professional and all the other Jetbrains software for free as a student. Go [here][jetbrainsstudent]
+to learn more. 
 
 
 
@@ -104,7 +107,7 @@ Note that to exit you press the `esc` key and type `:q!`.
 
 #### [Nano][nano]
 
-Nano is another text based text editor. I don't use it but you can if you want. Install it with `sudo apt-get install 
+Nano is another text based text editor. Install it with `sudo apt-get install 
 nano` in the terminal.
 
 
@@ -113,6 +116,16 @@ nano` in the terminal.
 VSCode is a great option if you aren't comfortable using the terminal, or just prefer using a GUI based
 text editors. There are a bunch of plugins you can download to make it easier to use. Play around with it a bit and see
 if you like it. 
+
+
+#### [Pycharm][pycharm]
+
+[Pycharm][pycharm] is an IDE for Python from JetBrains, it has lots of quality-of-life features, including Git
+version management. This is probably the easiest way to get it set up, but if you want to challenge yourself, 
+try some of the other suggestions. 
+
+You can get Pycharm Professional and all the other Jetbrains software for free as a student. Go [here][jetbrainsstudent]
+to learn more. 
 
 
 
@@ -185,8 +198,8 @@ Now that you have your system set up properly, now you need to set up your devel
 `git clone https://github.com/CarletonURocketry/ground-station.git`. This command takes all the files from the
 repository and puts them in a folder named `ground-station` in the current working directory you are in.
 2. Navigate to the new `ground-station` folder with the `cd ground-station` command. 
-3. Activate the virtual environment (venv).
-    * Install `venv` with the command `pip install venv` if you don't have `pip` already installed. 
+3. Activate the [virtual environment][venv] (venv).
+    * Install `venv` with the command `pip install venv` if you don't have `venv` already installed. 
     * Run `python3 -m venv venv`(for Linux and Mac) or `py -m venv venv`(for Windows) to create a new venv in the 
    current directory.
     * Enter the `venv\Scripts\activate.bat` command (Windows) or the `source ./venv/scripts/activate` command (Linux or
@@ -323,4 +336,5 @@ In Linux and Mac, new serial connections appear in the `/dev` directory. Use the
 [brew]: https://brew.sh/
 [contrib-g]: https://github.com/CarletonURocketry/ground-station/blob/main/CONTRIBUTING.md
 [node]: https://nodejs.org/en/download
+[venv]: https://docs.python.org/3/library/venv.html
 
