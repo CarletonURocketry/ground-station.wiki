@@ -1,3 +1,14 @@
 The ground station repository contains the Python code responsible for processing incoming data packets from the rocket into a format that the [ground-station-ui](https://github.com/CarletonURocketry/ground-station-ui) can process.
 
 [The main ground-station script](https://github.com/CarletonURocketry/ground-station/blob/main/main.py) starts 3 processes. One for handling incoming and outgoing serial data (SerialManager), one for processing commands and telemetry data (Telemetry) and one for relaying to and receiving commands from the ground-station-ui over [web sockets](https://www.geeksforgeeks.org/what-is-web-socket-and-how-it-is-different-from-the-http/) (WebSocketHandler)
+
+The processes communicate with each other using shared memory in the form of queues. The queues serve different purposes but are generally used to convey information about the whole stack or to send commands across processes
+
+- `serial_status` is used to convey information about the serial connection such as what serial ports are available and which port the [RN2483](https://www.notion.so/RN2483-556eea5f5cc44a7999ec5aa5f6e4ecec?pvs=21) radio module is connected to. The SerialManager process updates this queue and the Telemetry process reads from it
+- `ws_commands` is used to hold commands inputted from the web socket interface. This queue is populated by the WebSocketHandler process and is handled by the `parse_ws_command` function in the main process
+    - The `parse_ws_command` function parses commands from the `ws_commands` queue and then redirects the command to either the `serial_ws_commands` or the `telemetry_ws_commands` queues depending on which process the command was for
+    - Both `serial_ws_commands` and `telemetry_ws_commands` queues are handled by the SerialManager and Telemetry processes respectively
+- `rn2483_radio_input` is not currently in use but could be used to send commands to the radio module onboard the rocket
+- `radio_signal_report` contains any signal reports from the rocket (elaborate)
+- `rn2483_radio_payloads` contains hexadecimal string payloads from the radio module on board the rocket. This queue is populated by the SerialManager process and is read by the Telemetry process
+- `telemetry_json_output` contains the JSON output that is used for the front-end display. This queue is populated by the Telemetry process.
