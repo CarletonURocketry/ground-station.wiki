@@ -12,3 +12,9 @@ The processes communicate with each other using shared memory in the form of que
 - `radio_signal_report` contains any signal reports from the rocket (elaborate)
 - `rn2483_radio_payloads` contains hexadecimal string payloads from the radio module on board the rocket. This queue is populated by the SerialManager process and is read by the Telemetry process
 - `telemetry_json_output` contains the JSON output that is used for the front-end display. This queue is populated by the Telemetry process.
+
+## SerialManager
+
+## Telemetry
+
+## WebSocketHandler
