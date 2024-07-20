@@ -1,1 +1,1 @@
-fill
+The ground station repository contains the Python code responsible for processing incoming data packets from the rocket into a format that the [ground-station-ui](https://github.com/0043b8d08dd04473b72e80cd9226630b?pvs=25) can process.
