@@ -14,6 +14,9 @@ The processes communicate with each other using shared memory in the form of que
 - `telemetry_json_output` contains the JSON output that is used for the front-end display. This queue is populated by the Telemetry process.
 
 ## SerialManager
+The SerialManager process is responsible for all data communication over [serial ports](https://en.wikipedia.org/wiki/Serial_port)
+
+The avionics team uses an [RN2483](https://www.notion.so/RN2483-556eea5f5cc44a7999ec5aa5f6e4ecec?pvs=21) radio module to transmit telemetry data from the rocket over [LoRa](https://www.notion.so/LoRa-57226d1ad54647ee927ef8cab6c84966?pvs=21) radio. On the ground, we receive this data from (and possibly transmit data in the future to) this module using an [antenna module](https://www.digikey.ca/en/products/detail/te-connectivity-linx/ANT-433-OC-LG-SMA/12158026?utm_adgroup=General&utm_source=google&utm_medium=cpc&utm_campaign=PMax%20Shopping_Product_Zombie%20SKUs&utm_term=&productid=12158026&utm_content=General&utm_id=go_cmp-17855401585_adg-_ad-__dev-m_ext-_prd-12158026_sig-Cj0KCQjw-uK0BhC0ARIsANQtgGPnljvhWXRkwNuKA_VMAicEmRZBb4ZmKhAvjEswYMFtgwmLengaiFkaAv9aEALw_wcB&gad_source=1) connected via serial port using UART.
 
 ## Telemetry
 
