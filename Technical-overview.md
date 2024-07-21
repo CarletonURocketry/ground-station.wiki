@@ -20,7 +20,9 @@ The avionics team uses an [RN2483](https://imaginary-fennel-36b.notion.site/RN24
 
 After starting, the SerialManager waits for a “connect” command from the websocket input. This is to establish a connection with the radio module. If we’re testing the capabilities of the SerialManager, the value of the serial port is just “test” and the SerialManager spawns a process to emulate a connection with the radio module. Otherwise, the SerialManager spawns a process to establish and maintain a connection with the given serial port using the [pySerial](https://pythonhosted.org/pyserial/) library.
 
-Once a connection has been established either via the emulator or an actual connection, the spawned sub-process 
+Once a connection has been established either via the emulator or an actual connection, the spawned sub-process will continually populate the `rn2483_radio_payloads` queue with hexadecimal strings representing data packets (if using the emulator, these data packets are purely randomly generated values, if using an actual connection with the radio board, these data packets come from the serial connection).
+
+If the SerialManager receives a "disconnect" command after spawning a sub-process, the SerialManager terminates the sub-process.
 
 ## Telemetry
 
