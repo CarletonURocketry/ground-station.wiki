@@ -16,9 +16,12 @@ Here are some reference documents for the radio module we are using:
 
 The radio packet format that we decode in this application is described in [this spec][pkt-fmt].
 
+For a more detailed technical overview of the ground-station code, click [here][technical-overview]
+
 [ground-station-ui]: https://github.com/CarletonURocketry/ground-station-ui
 [ws-json]: https://github.com/CarletonURocketry/ground-station/blob/main/static/websocket.json
 [development-quick-start]: https://github.com/CarletonURocketry/ground-station/wiki/Development-Quick-Start
 [rn-refman]: https://ww1.microchip.com/downloads/en/DeviceDoc/RN2483-LoRa-Technology-Module-Command-Reference-User-Guide-DS40001784G.pdf
 [rn-datasheet]: http://ww1.microchip.com/downloads/en/devicedoc/50002346c.pdf
 [pkt-fmt]: https://github.com/CarletonURocketry/telemetry-format/blob/gh-pages/radio_packet_format.pdf
+[technical-overview]: https://github.com/CarletonURocketry/ground-station/wiki/Technical-overview
