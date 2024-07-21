@@ -14,7 +14,7 @@ Here are some reference documents for the radio module we are using:
 - [Reference manual][rn-refman]
 - [Data sheet][rn-datasheet]
 
-The [radio packet format][pkt-fmt] that we decode in this application is described in [this spec].
+The radio packet format that we decode in this application is described in [this spec][pkt-fmt].
 
 [ground-station-ui]: https://github.com/CarletonURocketry/ground-station-ui
 [ws-json]: https://github.com/CarletonURocketry/ground-station/blob/main/static/websocket.json
