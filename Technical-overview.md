@@ -45,4 +45,8 @@ Similar to the SerialManager process, the Telemetry process begins at infinite w
 3. The third queue that is checked is the `serial_status` queue. (finish this)
 4. The fourth queue that is checked depends on whether a mission file is being played or 
 
+### Telemetry websocket commands
+
+### Replaying a mission file
+
 ## WebSocketHandler
