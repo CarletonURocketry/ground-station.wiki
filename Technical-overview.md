@@ -11,21 +11,30 @@ The processes communicate with each other using shared memory in the form of que
 - `rn2483_radio_input` is not currently in use but could be used to send commands to the radio module onboard the rocket
 - `radio_signal_report` contains any signal reports from the rocket (elaborate)
 - `rn2483_radio_payloads` contains hexadecimal string payloads from the radio module on board the rocket. This queue is populated by the SerialManager process and is read by the Telemetry process
-- `telemetry_json_output` contains the JSON output that is used for the front-end display. This queue is populated by the Telemetry process.
+- `telemetry_json_output` contains the JSON output that is used for the front-end display. This queue is populated by the Telemetry process and is read by the WebSocketHandler process.
 
-The processes run in parallel and each have their own while loop that processes their respective queues
+The processes run in parallel and each has their own while loop that processes their respective queues
 
 ## SerialManager
 The SerialManager process is responsible for all data communication over [serial ports](https://en.wikipedia.org/wiki/Serial_port)
 
 The avionics team uses an [RN2483](https://imaginary-fennel-36b.notion.site/RN2483-556eea5f5cc44a7999ec5aa5f6e4ecec?pvs=25) radio module to transmit telemetry data from the rocket over [LoRa](https://imaginary-fennel-36b.notion.site/LoRa-57226d1ad54647ee927ef8cab6c84966?pvs=25) radio. On the ground, we receive this data from (and possibly transmit data in the future to) this module using an [antenna module](https://www.digikey.ca/en/products/detail/te-connectivity-linx/ANT-433-OC-LG-SMA/12158026?utm_adgroup=General&utm_source=google&utm_medium=cpc&utm_campaign=PMax%20Shopping_Product_Zombie%20SKUs&utm_term=&productid=12158026&utm_content=General&utm_id=go_cmp-17855401585_adg-_ad-__dev-m_ext-_prd-12158026_sig-Cj0KCQjw-uK0BhC0ARIsANQtgGPnljvhWXRkwNuKA_VMAicEmRZBb4ZmKhAvjEswYMFtgwmLengaiFkaAv9aEALw_wcB&gad_source=1) connected via serial port using [UART](https://imaginary-fennel-36b.notion.site/UART-44c5681d5a484150be5133e9c734fc16).
 
-After starting, the SerialManager waits for a “connect” command from the websocket input. This is to establish a connection with the radio module. If we’re testing the capabilities of the SerialManager, the value of the serial port is just “test” and the SerialManager spawns a process to emulate a connection with the radio module (`serial_rn2483_emulator.py`). Otherwise, the SerialManager spawns a process to establish and maintain a connection with the given serial port using the [pySerial](https://pythonhosted.org/pyserial/) library (`serial_rn2483_radio.py`).
+After being started, the SerialManager begins an infinite while loop that continually checks for commands (in the form of strings) from the `serial_ws_commands` queue. Two main top-level commands can be processed by the SerialManager
+
+If the command at the head of the queue is just the string `update`, the SerialManager calls the `update_serial_ports` function to scan for open serial ports on the host device. The way it does this is dependent on the host platform and the implementation can be found [here](https://github.com/CarletonURocketry/ground-station/blob/94ef9825e642d325ae454b91fd3c00f140056226/modules/serial/serial_manager.py#L26-L58)
+
+If the command at the head of the queue begins with the string `rn2483`, the SerialManager will either attempt to establish and maintain a connection with a serial port or terminate based on the following logic:
+- If the following string in the command is `connect` and no connection has been established the next string will be used to determine how the SerialManager connects with the radio module
+  - If the string following `connect` is `test`, the SerialManager spawns a process to emulate a connection with the radio module (`serial_rn2483_emulator.py`). This is typically done to test the capabilities of the Serial Manager.
+  - Otherwise, the SerialManager spawns a process to establish and maintain a connection with the given serial port using the [pySerial](https://pythonhosted.org/pyserial/) library (`serial_rn2483_radio.py`).
+- If the following string in the command is `connect` and a connection has already been established, the message `Already connected.` is logged.
+- If the following string in the command is `disconnect` and a connection has already been established, the SerialManager terminates the spawned sub-process.
+- If the following string in the command is `disconnect` and no connection has been established, the SerialManager warns that there is no active connection
 
 Once a connection has been established either via the emulator or an actual connection, the spawned sub-process will continually populate the `rn2483_radio_payloads` queue with hexadecimal strings representing data packets (if using the emulator, these data packets are purely randomly generated values, if using an actual connection with the radio board, these data packets come from the serial connection).
 
-If the SerialManager receives a "disconnect" command after spawning a sub-process, the SerialManager terminates the sub-process.
-
 ## Telemetry
+The Telemetry process is responsible for processing incoming telemetry data and and providing a structured output JSON object that can be read by the WebSocketHandler process to update the front end.
 
 ## WebSocketHandler
