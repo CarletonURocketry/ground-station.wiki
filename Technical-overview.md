@@ -35,6 +35,11 @@ If the command at the head of the queue begins with the string `rn2483`, the Ser
 Once a connection has been established either via the emulator or an actual connection, the spawned sub-process will continually populate the `rn2483_radio_payloads` queue with hexadecimal strings representing data packets (if using the emulator, these data packets are purely randomly generated values, if using an actual connection with the radio board, these data packets come from the serial connection).
 
 ## Telemetry
-The Telemetry process is responsible for processing incoming telemetry data and and providing a structured output JSON object that can be read by the WebSocketHandler process to update the front end.
+The Telemetry process is responsible for processing incoming telemetry data and providing a structured output JSON object that can be read by the WebSocketHandler process to update the front end. 
+
+The format of these encoded data packets - which determines how they are also decoded - can be found [here](https://github.com/CarletonURocketry/telemetry-format/blob/gh-pages/radio_packet_format.pdf).
+
+Similar to the SerialManager process, the Telemetry process begins at infinite while loop after it is started that continually checks for input (in the form of strings) but from 4 different queues. It does so always in the same order and once a queue is empty, it proceeds to check the next one in the order until it has gone through all the queues at which point it starts over.
+1. The first queue that is checked is the `telemetry_ws_commands` queue. The commands in this queue 
 
 ## WebSocketHandler
