@@ -1,6 +1,6 @@
 The ground station repository contains the Python code responsible for processing incoming data packets from the rocket into a format that the [ground-station-ui](https://github.com/CarletonURocketry/ground-station-ui) can process.
 
-[The main ground-station script](https://github.com/CarletonURocketry/ground-station/blob/main/main.py) starts 3 processes. One for handling incoming and outgoing serial data (SerialManager), one for processing commands and telemetry data (Telemetry) and one for relaying to and receiving commands from the ground-station-ui over [web sockets](https://www.geeksforgeeks.org/what-is-web-socket-and-how-it-is-different-from-the-http/) (WebSocketHandler)
+The main ground-station script - <code><a href="https://github.com/CarletonURocketry/ground-station/blob/main/main.py">main.py</code> - starts 3 processes. One for handling incoming and outgoing serial data (SerialManager), one for processing commands and telemetry data (Telemetry) and one for relaying to and receiving commands from the ground-station-ui over [web sockets](https://www.geeksforgeeks.org/what-is-web-socket-and-how-it-is-different-from-the-http/) (WebSocketHandler)
 
 The processes communicate with each other using shared memory in the form of queues. The queues serve different purposes but are generally used to convey information about the whole stack or to send commands across processes, see [here](https://github.com/CarletonURocketry/ground-station/blob/94ef9825e642d325ae454b91fd3c00f140056226/main.py#L54-L62)
 
@@ -26,8 +26,8 @@ If the command at the head of the queue is just the string `update`, the SerialM
 
 If the command at the head of the queue begins with the string `rn2483`, the SerialManager will either attempt to establish and maintain a connection with a serial port or terminate based on the following logic:
 - If the following string in the command is `connect` and no connection has been established the next string will be used to determine how the SerialManager connects with the radio module
-  - If the string following `connect` is `test`, the SerialManager spawns a process to emulate a connection with the radio module (`serial_rn2483_emulator.py`). This is typically done to test the capabilities of the Serial Manager.
-  - Otherwise, the SerialManager spawns a process to establish and maintain a connection with the given serial port using the [pySerial](https://pythonhosted.org/pyserial/) library (`serial_rn2483_radio.py`).
+  - If the string following `connect` is `test`, the SerialManager spawns a process to emulate a connection with the radio module (<code><a href="https://github.com/CarletonURocketry/ground-station/blob/main/modules/serial/serial_rn2483_emulator.py">serial_rn2483_emulator.py</code>). This is typically done to test the capabilities of the Serial Manager.
+  - Otherwise, the SerialManager spawns a process to establish and maintain a connection with the given serial port using the [pySerial](https://pythonhosted.org/pyserial/) library (<code><a href="https://github.com/CarletonURocketry/ground-station/blob/main/modules/serial/serial_rn2483_radio.py">serial_rn2483_radio.py</code>).
 - If the following string in the command is `connect` and a connection has already been established, the message `Already connected.` is logged.
 - If the following string in the command is `disconnect` and a connection has already been established, the SerialManager terminates the spawned sub-process.
 - If the following string in the command is `disconnect` and no connection has been established, the SerialManager warns that there is no active connection
@@ -40,6 +40,6 @@ The Telemetry process is responsible for processing incoming telemetry data and 
 The format of these encoded data packets - which determines how they are also decoded - can be found [here](https://github.com/CarletonURocketry/telemetry-format/blob/gh-pages/radio_packet_format.pdf).
 
 Similar to the SerialManager process, the Telemetry process begins at infinite while loop after it is started that continually checks for input (in the form of strings) but from 4 different queues. It does so always in the same order and once a queue is empty, it proceeds to check the next one in the order until it has gone through all the queues at which point it starts over.
-1. The first queue that is checked is the `telemetry_ws_commands` queue. The commands in this queue 
+1. The first queue that is checked is the `telemetry_ws_commands` queue. The beginning of these command strings specifies the command while the rest of the string specifies the parameters for that command. These strings are first parsed into enums representing the specific command - the logic for which can be found in <code><a href="https://github.com/CarletonURocketry/ground-station/blob/main/modules/websocket/commands.py">commands.py</code> - and once the command has been extracted, the command and its parameters are used call <code>test</code>
 
 ## WebSocketHandler
