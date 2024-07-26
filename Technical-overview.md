@@ -1,6 +1,6 @@
 The ground station repository contains the Python code responsible for processing incoming data packets from the rocket into a format that the [ground-station-ui](https://github.com/CarletonURocketry/ground-station-ui) can process.
 
-The main ground-station script - <code><a href="https://github.com/CarletonURocketry/ground-station/blob/main/main.py">main.py</code> - starts 3 processes. One for handling incoming and outgoing serial data (SerialManager), one for processing commands and telemetry data (Telemetry) and one for relaying to and receiving commands from the ground-station-ui over [web sockets](https://www.geeksforgeeks.org/what-is-web-socket-and-how-it-is-different-from-the-http/) (WebSocketHandler)
+The main ground-station script (<code><a href="https://github.com/CarletonURocketry/ground-station/blob/main/main.py">main.py</code>) starts 3 processes. One for handling incoming and outgoing serial data (SerialManager), one for processing commands and telemetry data (Telemetry) and one for relaying to and receiving commands from the ground-station-ui over [web sockets](https://www.geeksforgeeks.org/what-is-web-socket-and-how-it-is-different-from-the-http/) (WebSocketHandler)
 
 The processes communicate with each other using shared memory in the form of queues. The queues serve different purposes but are generally used to convey information about the whole stack or to send commands across processes, see [here](https://github.com/CarletonURocketry/ground-station/blob/94ef9825e642d325ae454b91fd3c00f140056226/main.py#L54-L62)
 
