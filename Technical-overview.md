@@ -57,9 +57,9 @@ Each data block has its
 ### Updating the front end
 
 ## WebSocketHandler
-The WebSocketHandler process is the simplest of the three. It is responsible for starting the web socket server that allows for communication between the three processes. It is also responsible for serving the web page where commands can be sent. When the web page is opened it establishes a connection with the web socket server.
+The WebSocketHandler process is the simplest of the three. It is responsible for starting the web socket server that allows for communication between the three processes. It is also responsible for serving the web page where commands can be sent and data can be displayed. When the web page is opened it establishes a connection with the web socket server. This allows for bi-directional communication between the web page and the web socket server
 
-Web sockets are used as they allow for an [event-driven architecture](https://en.wikipedia.org/wiki/Event-driven_architecture).
+After the web socket server is started, the WebSocketHandler process periodically checks for JSON output from the Telemetry process in `telemetry_json_output` queue. If the 
 
 ## Websocket commands
 Each 
