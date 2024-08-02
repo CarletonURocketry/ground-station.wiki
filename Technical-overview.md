@@ -45,12 +45,17 @@ Similar to the SerialManager process, the Telemetry process begins at infinite w
 3. The third queue that is checked is the `serial_status` queue. This queue contains updates about available serial ports and the connection status of the radio module reported by the SerialManager process. This information is processed by the `parse_serial_status` method which updates corresponding fields in the Telemetry process. Finally, the <code><a href="https://github.com/CarletonURocketry/ground-station/blob/94ef9825e642d325ae454b91fd3c00f140056226/modules/telemetry/telemetry.py#L129-L138">update_websocket</code> function is called to [update the front end](#updating-the-front-end)
 4. The fourth queue that is checked depends on whether a mission file is being played back or not. If a [mission file is being played back](#replaying-a-mission-file) the Telemetry process reads input from the `replay_output` queue (not shared between processes) which would be populated with the contents of a `.mission` file. Otherwise input is read from the `radio_payloads` queue which would be populated with the output from the [SerialManager](#SerialManager) process. In both cases, each element in the queue represents a single transmission from the rocket in the form of a hexadecimal string, these strings are used to call the <code><a href="https://github.com/CarletonURocketry/ground-station/blob/94ef9825e642d325ae454b91fd3c00f140056226/modules/telemetry/telemetry.py#L292-L299">process_transmission</code> function where transmissions are [decoded to readable data packets](#parsing-transmissions). These data packets are used to update the Telemetry process' `TelemetryData` object which stores the last few copies of received data blocks. Finally, the <code><a href="https://github.com/CarletonURocketry/ground-station/blob/94ef9825e642d325ae454b91fd3c00f140056226/modules/telemetry/telemetry.py#L129-L138">update_websocket</code> function is called to [update the front end](#updating-the-front-end)
 
-### Telemetry websocket commands
-
-### Replaying a mission file
-
 ### Parsing transmissions
+Each transmission read from either the `replay_output` queue or the `radio_payloads` queue is passed into the `parse_rn2483_transmission` function from the `utils.py` file within the telemetry module. From the spec linked above, we know that a transmission packet contains a single header packet header and one or more data blocks. 
 
 ### Updating the front end
 
 ## WebSocketHandler
+
+### Telemetry websocket commands
+There are currently 3 categories of telemetry websocket commands
+
+**Recording commands** - Commands that handle the recording of incoming data over serial to a mission file
+- greht
+
+### Replaying a mission file
