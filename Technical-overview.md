@@ -63,5 +63,3 @@ After the web socket server is started, the WebSocketHandler process periodicall
 
 ## Websocket commands
 Each 
-
-### Replaying a mission file
