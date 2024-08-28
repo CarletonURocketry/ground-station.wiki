@@ -59,12 +59,12 @@ A dict representation of the DataBlock class instance is used to create a `Parse
 Once the transmission has finished being parsed, the data is used to update the `TelemetryData` instance of the `Telemetry` process. The `TelemetryData` class maintains a record of the last few data packets received and also contains the output specification for the `Telemetry` process.
 
 ### Updating the front end
-Since the [WebSocketHandler](#websockethandler) process periodically checks 
+Since the [WebSocketHandler](#websockethandler) process periodically checks its `telemetry_json_output` queue, updating the front-end on the `Telemetry` process' side is as simple as adding JSON output to the `telemetry_json_output` queue.
 
 ## WebSocketHandler
 The WebSocketHandler process is the simplest of the three. It is responsible for starting the web socket server that allows for communication between the three processes. It is also responsible for serving the web page where commands can be sent and data can be displayed. When the web page is opened it establishes a connection with the web socket server. This allows for bi-directional communication between the web page and the web socket server
 
-After the web socket server is started, the WebSocketHandler process periodically checks for JSON output from the Telemetry process in `telemetry_json_output` queue. If the queue is not empty, 
+After the web socket server is started, the WebSocketHandler process periodically checks for JSON output from the `Telemetry` process in its `telemetry_json_output` queue. This periodic check waits until the queue is populated with some JSON output before taking that output and writing it to all connected clients.
 
 ## Websocket commands
 Each 
